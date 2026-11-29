@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apps:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Build web
+        run: pnpm --filter @bus/web build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+  database:
+    name: Database migrations and SQL tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Postgres 16 with PostGIS and pg_cron
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-16 postgresql-16-postgis-3 postgresql-16-cron
+      - run: bash scripts/db-test.sh
+
+  functions:
+    name: Edge Functions type check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - working-directory: supabase/functions
+        run: deno check */index.ts
+
+  secrets:
+    name: No service role key in apps
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if the service role key is referenced outside Edge Functions
+        run: |
+          if grep -rniE "service_role_key|SUPABASE_SERVICE_ROLE" apps packages --include='*.ts' --include='*.tsx' --include='*.js' --include='*.json' --exclude-dir=node_modules; then
+            echo "::error::The service role key must only be used in supabase/functions"
+            exit 1
+          fi

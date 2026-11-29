@@ -64,7 +64,7 @@ export function RiderHome({ slug }: { slug: string }) {
           </div>
         ) : null}
       </div>
-      <StopCard slug={slug} routes={network.routes} buses={buses} stopId={stopId} now={now} timeZone={org.timezone} />
+      <StopCard slug={slug} routes={network.routes} buses={buses} stopId={stopId} now={now} timeZone={org.timezone} loaded={loaded} />
       {stopId ? <InstallPrompt /> : null}
     </div>
   );

@@ -9,6 +9,7 @@ export function useThrottledText(text: string, intervalMs = 60_000): string {
   const [announced, setAnnounced] = useState(text);
   const last = useRef(0);
   useEffect(() => {
+    if (text === '') return;
     const wait = last.current + intervalMs - Date.now();
     if (wait <= 0) {
       last.current = Date.now();

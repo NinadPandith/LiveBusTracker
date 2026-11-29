@@ -44,7 +44,8 @@ export function BusDetail({ slug, busId }: { slug: string; busId: string }) {
   const ago = formatAgo(ageSeconds(bus.updated_at, now));
 
   let etaLine: string;
-  if (!stop) etaLine = stopId ? t('rider.msg.noBusOnRoute', { route: bus.route_name }) : t('rider.bus.noStop');
+  const savedStopName = stopId ? network.routes.flatMap((r) => r.stops).find((s) => s.id === stopId)?.name : undefined;
+  if (!stop) etaLine = savedStopName ? t('rider.bus.notOnRoute', { bus: bus.label, stop: savedStopName }) : t('rider.bus.noStop');
   else if (eta?.kind === 'eta') {
     etaLine = eta.arriving ? t('rider.bus.etaLineArriving', { stop: stop.name }) : t('rider.bus.etaLine', { eta: formatEta(eta, now, org.timezone), stop: stop.name });
   } else if (eta?.kind === 'off_route') etaLine = t('rider.status.offRoute', { bus: bus.label });
@@ -90,7 +91,7 @@ export function BusDetail({ slug, busId }: { slug: string; busId: string }) {
           <Button variant={follow ? 'primary' : 'secondary'} aria-pressed={follow} onClick={() => setFollow((v) => !v)}>
             {follow ? t('rider.bus.following') : t('rider.bus.follow')}
           </Button>
-          {!stop ? (
+          {!savedStopName ? (
             <Link href={`/t/${slug}/stop`} className="inline-flex min-h-11 items-center rounded-lg px-3 font-medium text-primary">
               {t('rider.stopCard.pick')}
             </Link>

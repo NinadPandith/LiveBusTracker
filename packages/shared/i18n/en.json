@@ -44,6 +44,7 @@
   "rider.bus.follow": "Follow bus",
   "rider.bus.following": "Following",
   "rider.bus.noStop": "Pick your stop to see minutes to arrival.",
+  "rider.bus.notOnRoute": "{bus} doesn't stop at {stop}.",
   "rider.bus.notFound": "This bus isn't running right now.",
   "rider.bus.passedYourStop": "This bus has passed {stop}.",
   "rider.bus.map": "Map of {bus}",

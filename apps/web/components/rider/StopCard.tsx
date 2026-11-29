@@ -12,6 +12,7 @@ export function StopCard({
   stopId,
   now,
   timeZone,
+  loaded,
 }: {
   slug: string;
   routes: NetworkRoute[];
@@ -19,6 +20,8 @@ export function StopCard({
   stopId: string | null;
   now: Date;
   timeZone: string;
+  /** False until the first bus positions arrive; nothing is announced before that. */
+  loaded: boolean;
 }) {
   const stop = stopId ? routes.flatMap((r) => r.stops).find((s) => s.id === stopId) : undefined;
   const etas = stop ? etasForStop(routes, buses, stop.id, now, timeZone) : [];
@@ -48,7 +51,7 @@ export function StopCard({
     }));
   }
   const firstBus = etas.length === 1 ? etas[0]!.next?.bus : undefined;
-  const announced = useThrottledText([headline, ...lines.map((l) => l.text)].join('. '));
+  const announced = useThrottledText(loaded ? [headline, ...lines.map((l) => l.text)].join('. ') : '');
 
   return (
     <section className="rounded-t-2xl border-t border-border bg-surface p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">

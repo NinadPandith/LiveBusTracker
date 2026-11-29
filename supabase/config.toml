@@ -27,7 +27,7 @@ port = 54323
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://localhost:3000/admin/auth/callback"]
+additional_redirect_urls = ["http://localhost:3000/admin"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true
