@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline · Live Bus Tracker</title>
+    <style>
+      body { font: 18px/1.5 system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8fafc; color: #0f172a; }
+      main { max-width: 22rem; padding: 1.5rem; text-align: center; }
+      button { font: inherit; padding: .75rem 1.25rem; border-radius: .5rem; border: 0; background: #1d4ed8; color: #fff; }
+      @media (prefers-color-scheme: dark) { body { background: #0b1220; color: #e8eef7; } button { background: #60a5fa; color: #0b1220; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Reconnecting... You're offline right now. Bus positions will show again when you're back online.</p>
+      <button onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
