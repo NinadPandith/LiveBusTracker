@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# expo
+apps/driver/.expo/
+apps/driver/android/
+apps/driver/ios/
+*.apk
+*.aab
+
+# env and secrets (never commit keys)
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
+
+# os / editor
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/

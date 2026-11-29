@@ -1,0 +1,25 @@
+{
+  "name": "live-bus-tracker",
+  "private": true,
+  "description": "Live bus tracking for colleges, schools, companies and city fleets: drivers share GPS, riders see buses move with an ETA to their stop.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:test": "bash scripts/db-test.sh",
+    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.11.13",
+    "typescript": "5.9.3"
+  }
+}
