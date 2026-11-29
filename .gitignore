@@ -36,3 +36,6 @@ supabase/.temp/
 .vscode/*
 !.vscode/extensions.json
 coverage/
+
+# local-only proxy CA for `supabase functions serve` in cloud sessions
+supabase/functions/.proxy-ca.crt

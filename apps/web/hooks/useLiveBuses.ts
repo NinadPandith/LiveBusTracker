@@ -13,6 +13,9 @@ import {
 import { useVisible } from './useVisible';
 import { useNow } from './useNow';
 
+/** How long to wait for real-time before falling back to polling. */
+const REALTIME_JOIN_TIMEOUT_MS = 8_000;
+
 export type Connection = 'connecting' | 'live' | 'polling' | 'offline';
 
 interface Options {
@@ -79,7 +82,12 @@ export function useLiveBuses<T extends BusLive = BusLive>({ client, orgId, route
       setConnection('live');
       return;
     }
-    let subscribed = 0;
+    // Real-time can fail without ever reporting an error (socket refused,
+    // server restarting), so poll if the channels aren't all joined in time.
+    const joined = new Set<string>();
+    const joinTimeout = window.setTimeout(() => {
+      if (joined.size < ids.length) startPolling();
+    }, REALTIME_JOIN_TIMEOUT_MS);
     channelsRef.current = ids.map((routeId) =>
       client
         .channel(routeTopic(routeId), { config: { private: true } })
@@ -106,8 +114,8 @@ export function useLiveBuses<T extends BusLive = BusLive>({ client, orgId, route
         .subscribe((status) => {
           if (disposed) return;
           if (status === 'SUBSCRIBED') {
-            subscribed++;
-            if (subscribed === ids.length) {
+            joined.add(routeId);
+            if (joined.size === ids.length) {
               if (polling !== null) {
                 window.clearInterval(polling);
                 polling = null;
@@ -116,7 +124,7 @@ export function useLiveBuses<T extends BusLive = BusLive>({ client, orgId, route
               void fetchAll(); // catch anything sent before we joined
             }
           } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-            subscribed = Math.max(0, subscribed - 1);
+            joined.delete(routeId);
             startPolling();
           }
         }),
@@ -124,6 +132,7 @@ export function useLiveBuses<T extends BusLive = BusLive>({ client, orgId, route
 
     return () => {
       disposed = true;
+      window.clearTimeout(joinTimeout);
       if (polling !== null) window.clearInterval(polling);
       for (const ch of channelsRef.current) void client.removeChannel(ch);
       channelsRef.current = [];

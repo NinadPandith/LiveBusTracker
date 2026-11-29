@@ -33,7 +33,7 @@ enable_refresh_token_rotation = true
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = false
 
 # The two rider/driver-facing functions are called before anyone has a user
