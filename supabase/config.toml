@@ -1,0 +1,51 @@
+# Supabase CLI config for local development (`supabase start`).
+# Cloud settings are managed in the Supabase dashboard.
+project_id = "live-bus-tracker"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/admin/auth/callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# The two rider/driver-facing functions are called before anyone has a user
+# session, so the gateway JWT check is off; each function checks what it needs.
+[functions.driver-login]
+verify_jwt = false
+
+[functions.subscribe-alert]
+verify_jwt = false
+
+[functions.manage-driver]
+verify_jwt = false
+
+[functions.send-alerts]
+verify_jwt = false
