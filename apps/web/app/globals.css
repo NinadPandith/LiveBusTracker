@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* Design tokens. Contrast ≥ 4.5:1 for text in both themes (Content Guidelines). */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --border: #d6dde6;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #1d4ed8;
+  --primary-text: #ffffff;
+  --live: #15803d;
+  --live-bg: #dcfce7;
+  --delayed: #a16207;
+  --delayed-bg: #fef3c7;
+  --offline: #475569;
+  --offline-bg: #e2e8f0;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --focus: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2c;
+    --surface-2: #1a2438;
+    --border: #2b3850;
+    --text: #e8eef7;
+    --muted: #a3b1c6;
+    --primary: #60a5fa;
+    --primary-text: #0b1220;
+    --live: #4ade80;
+    --live-bg: #12321f;
+    --delayed: #fbbf24;
+    --delayed-bg: #3a2c0b;
+    --offline: #cbd5e1;
+    --offline-bg: #273246;
+    --danger: #f87171;
+    --danger-bg: #3b1414;
+    --focus: #93c5fd;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-live: var(--live);
+  --color-live-bg: var(--live-bg);
+  --color-delayed: var(--delayed);
+  --color-delayed-bg: var(--delayed-bg);
+  --color-offline: var(--offline);
+  --color-offline-bg: var(--offline-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  /* Rider text at least 16 px (Content Guidelines). */
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Leaflet controls follow the theme. */
+.leaflet-container {
+  background: var(--surface-2);
+  font: inherit;
+}
+.leaflet-control-attribution {
+  font-size: 11px;
+}
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane {
+    filter: brightness(0.75) contrast(1.1) saturate(0.8);
+  }
+  .leaflet-control-attribution,
+  .leaflet-bar a {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+  }
+}
+
+.bus-marker {
+  background: transparent;
+  border: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaflet-marker-icon.bus-marker {
+    transition: transform 0.9s linear;
+  }
+}
