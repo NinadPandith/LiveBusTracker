@@ -14,7 +14,7 @@ jobs:
     name: Typecheck, lint, test, build
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
     name: Database migrations and SQL tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Postgres 16 with PostGIS and pg_cron
         run: |
           sudo apt-get update -qq
@@ -44,7 +44,7 @@ jobs:
     name: Edge Functions type check
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
@@ -55,7 +55,7 @@ jobs:
     name: No service role key in apps
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fail if the service role key is referenced outside Edge Functions
         run: |
           if grep -rniE "service_role_key|SUPABASE_SERVICE_ROLE" apps packages --include='*.ts' --include='*.tsx' --include='*.js' --include='*.json' --exclude-dir=node_modules; then
