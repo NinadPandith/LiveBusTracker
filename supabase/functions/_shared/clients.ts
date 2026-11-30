@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { env } from './http.ts';
 
 const options = { auth: { persistSession: false, autoRefreshToken: false } };

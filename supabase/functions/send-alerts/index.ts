@@ -2,7 +2,7 @@
 // Sends the web pushes alerts_due() lists, at most one of each kind per
 // subscription per trip, and drops subscriptions the browser has revoked.
 // → 200 {sent, removed}
-import webpush from 'web-push';
+import webpush from 'npm:web-push@3.6.7';
 import { adminClient } from '../_shared/clients.ts';
 import { env, json, safeEqual } from '../_shared/http.ts';
 import { notificationText } from '../_shared/messages.ts';

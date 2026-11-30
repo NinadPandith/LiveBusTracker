@@ -173,7 +173,9 @@ def vapid(d: Deploy, subject: str) -> str:
 
 def deploy_functions(d: Deploy) -> None:
     env = {**os.environ, "SUPABASE_ACCESS_TOKEN": d.token}
-    cmd = ["npx", "-y", "supabase@3.4.0", "functions", "deploy", "--project-ref", d.ref, "--use-api"]
+    # --yes: the CLI otherwise refuses to deploy to a hosted project from a
+    # non-interactive run; running this script is the confirmation.
+    cmd = ["npx", "-y", "supabase@3.4.0", "functions", "deploy", "--project-ref", d.ref, "--use-api", "--yes"]
     subprocess.run(cmd, check=True, cwd=ROOT, env=env)
 
 
