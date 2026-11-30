@@ -45,7 +45,8 @@ export function formatAgo(seconds: number): string {
 
 /** "45 min" style elapsed for the driver ("1 h 5 min" past an hour). */
 export function formatDuration(seconds: number): string {
-  const totalMin = Math.max(0, Math.floor(seconds / 60));
+  // Never "0 min": a trip that just started reads "1 min".
+  const totalMin = Math.max(1, Math.floor(seconds / 60));
   if (totalMin < 60) return `${totalMin} min`;
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;

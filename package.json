@@ -1,7 +1,15 @@
 {
   "name": "live-bus-tracker",
+  "version": "0.1.0",
   "private": true,
   "description": "Live bus tracking for colleges, schools, companies and city fleets: drivers share GPS, riders see buses move with an ETA to their stop.",
+  "license": "MIT",
+  "author": "Ninad Pandith M N",
+  "homepage": "https://livebustracker-web.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NinadPandith/LiveBusTracker.git"
+  },
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22"

@@ -108,6 +108,7 @@
   "driver.choose.noBuses": "No buses yet. Ask your transport office to add one.",
   "driver.choose.noRoutes": "No routes yet. Ask your transport office to add one.",
   "driver.trip.status": "LIVE · {route} · {elapsed}",
+  "driver.trip.subtitle": "{route} · {elapsed}",
   "driver.trip.live": "LIVE",
   "driver.trip.lastSent": "Last sent {ago}",
   "driver.trip.notSentYet": "Waiting for GPS...",

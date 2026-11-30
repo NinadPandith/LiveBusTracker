@@ -247,7 +247,7 @@ function TripLive({ tripId, routeName, startedAt, onEnded }: { tripId: string; r
     <div className="flex flex-1 flex-col gap-4">
       <div className="rounded-2xl bg-live p-6 text-center text-white dark:text-bg">
         <p className="text-4xl font-black tracking-wide">{t('driver.trip.live')}</p>
-        <p className="mt-2 text-xl">{t('driver.trip.status', { route: routeName, elapsed })}</p>
+        <p className="mt-2 text-xl">{t('driver.trip.subtitle', { route: routeName, elapsed })}</p>
       </div>
       <p className="flex items-center gap-2">
         <span aria-hidden="true" className={`inline-block h-4 w-4 rounded-full ${dot}`} />

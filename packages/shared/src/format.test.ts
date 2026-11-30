@@ -42,6 +42,7 @@ describe('Content Guidelines formatting', () => {
   it('duration', () => {
     expect(formatDuration(45 * 60)).toBe('45 min');
     expect(formatDuration(65 * 60)).toBe('1 h 5 min');
+    expect(formatDuration(20)).toBe('1 min');
   });
   it('phone masking shows last 4 digits', () => {
     expect(maskPhone('+919876544821')).toBe('•••••• 4821');

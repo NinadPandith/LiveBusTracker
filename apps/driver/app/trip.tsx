@@ -80,7 +80,7 @@ export default function TripLive() {
     <Screen>
       <View accessibilityRole="header" style={{ backgroundColor: c.live, borderRadius: 20, padding: 24, alignItems: 'center', gap: 8 }}>
         <Text style={{ color: c.onLive, fontSize: 48, fontWeight: '900', letterSpacing: 2 }}>{t('driver.trip.live')}</Text>
-        <Text style={{ color: c.onLive, fontSize: 22, textAlign: 'center' }}>{t('driver.trip.status', { route: trip.routeName, elapsed })}</Text>
+        <Text style={{ color: c.onLive, fontSize: 22, textAlign: 'center' }}>{t('driver.trip.subtitle', { route: trip.routeName, elapsed })}</Text>
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
