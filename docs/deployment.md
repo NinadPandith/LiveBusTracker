@@ -54,7 +54,10 @@ prints the three `NEXT_PUBLIC_*` values for Vercel, and is safe to re-run.
 
 ## 2. Vercel (web: riders, admins, driver browser fallback)
 
-1. Import the GitHub repo, set **Root Directory** to `apps/web`.
+1. Import the GitHub repo, set **Root Directory** to `apps/web`, and under
+   **Settings → Environments → Production → Branch Tracking** set the production
+   branch to `main`. Every push to `main` then deploys the live site; other
+   branches get preview URLs.
 2. Environment variables:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
