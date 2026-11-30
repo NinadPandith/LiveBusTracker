@@ -38,6 +38,20 @@ and driver app JavaScript fixes ship as EAS Updates.
    private channels authorised by the `riders_receive_route_broadcasts` policy
    (docs/decisions.md D1).
 
+### Or: everything in one step over HTTPS
+
+Where `supabase db push` can't connect to the database (some networks and
+cloud sandboxes block direct Postgres connections), one script does steps 2–6
+through the Supabase Management API:
+
+```bash
+SUPABASE_ACCESS_TOKEN=<token> python3 scripts/deploy-supabase.py --project-ref <project-ref> --seed
+```
+
+`--seed` loads the demo org (testing only). Re-run with
+`--site-url https://<your-app>.vercel.app` after the first Vercel deploy. It
+prints the three `NEXT_PUBLIC_*` values for Vercel, and is safe to re-run.
+
 ## 2. Vercel (web: riders, admins, driver browser fallback)
 
 1. Import the GitHub repo, set **Root Directory** to `apps/web`.
